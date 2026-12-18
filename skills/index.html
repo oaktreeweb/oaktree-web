@@ -4,7 +4,24 @@
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
-<title>SKILLS – Oaktree Web</title>
+    <!-- Google Analytics 4 -->
+    <script>
+    // 公開サイトでのみ計測する
+    if (
+        window.location.hostname === 'oaktreeweb.github.io' &&
+        window.location.pathname.startsWith('/oaktree-web/')
+    ) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtm.js?id=G-MRKPDXKLSG';
+        document.head.appendChild(gaScript);
+    }
+    </script>
+    <title>SKILLS – Oaktree Web</title>
 
 
 
@@ -37,9 +54,9 @@ h1:where(.wp-block-heading).has-background,h2:where(.wp-block-heading).has-backg
 .is-small-text{font-size:.875em}.is-regular-text{font-size:1em}.is-large-text{font-size:2.25em}.is-larger-text{font-size:3em}.has-drop-cap:not(:focus):first-letter{float:left;font-size:8.4em;font-style:normal;font-weight:100;line-height:.68;margin:.05em .1em 0 0;text-transform:uppercase}body.rtl .has-drop-cap:not(:focus):first-letter{float:none;margin-left:.1em}p.has-drop-cap.has-background{overflow:hidden}:root :where(p.has-background){padding:1.25em 2.375em}:where(p.has-text-color:not(.has-link-color)) a{color:inherit}p.has-text-align-left[style*="writing-mode:vertical-lr"],p.has-text-align-right[style*="writing-mode:vertical-rl"]{rotate:180deg}
 /*# sourceURL=https://oaktreeweb.github.io/oaktree-web/wp-includes/blocks/paragraph/style.min.css */
 </style>
-<style id="wp-block-spacer-inline-css">
-.wp-block-spacer{clear:both}
-/*# sourceURL=https://oaktreeweb.github.io/oaktree-web/wp-includes/blocks/spacer/style.min.css */
+<style id="wp-block-separator-inline-css">
+@charset "UTF-8";.wp-block-separator{border:none;border-top:2px solid}:root :where(.wp-block-separator.is-style-dots){height:auto;line-height:1;text-align:center}:root :where(.wp-block-separator.is-style-dots):before{color:currentColor;content:"···";font-family:serif;font-size:1.5em;letter-spacing:2em;padding-left:2em}.wp-block-separator.is-style-dots{background:none!important;border:none!important}
+/*# sourceURL=https://oaktreeweb.github.io/oaktree-web/wp-includes/blocks/separator/style.min.css */
 </style>
 <style id="wp-block-post-content-inline-css">
 .wp-block-post-content{display:flow-root}
@@ -148,6 +165,57 @@ a.view-more:hover {
   }
 }
 
+/* TOPページ：バナー全体をリンク化 */
+.ow-top-banner {
+  position: relative;
+}
+
+.ow-top-banner .wp-block-group,
+.ow-top-banner h2,
+.ow-top-banner h2 a {
+  position: static;
+}
+
+.ow-top-banner h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* バナー内の見出しリンクの下線を非表示 */
+.ow-top-banner h2 a,
+.ow-top-banner h2 a:hover {
+  text-decoration: none;
+}
+
+/* TOPバナー：見出しのフェードイン */
+.ow-top-banner.is-visible h2 {
+  animation: ow-banner-rise 0.8s ease-out backwards;
+}
+
+@keyframes ow-banner-rise {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* アクセシビリティ対応 */
+@media (prefers-reduced-motion: reduce) {
+  .ow-top-banner.is-visible h2 {
+    animation: none;
+  }
+}
+
+/* TOPバナー：説明文の視認性向上 */
+.ow-top-banner p {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
 
 /* ==================================================
    03. WORKS
@@ -304,6 +372,7 @@ a.view-more:hover {
 ================================================== */
 
 :root :where(.wp-block-columns-is-layout-flow) > :first-child{margin-block-start: 0;}:root :where(.wp-block-columns-is-layout-flow) > :last-child{margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-flow) > *{margin-block-start: var(--wp--preset--spacing--50);margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-constrained) > :first-child{margin-block-start: 0;}:root :where(.wp-block-columns-is-layout-constrained) > :last-child{margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-constrained) > *{margin-block-start: var(--wp--preset--spacing--50);margin-block-end: 0;}:root :where(.wp-block-columns-is-layout-flex){gap: var(--wp--preset--spacing--50);}:root :where(.wp-block-columns-is-layout-grid){gap: var(--wp--preset--spacing--50);}
+:root :where(.wp-block-separator){border-color: currentColor;border-width: 0 0 1px 0;border-style: solid;color: var(--wp--preset--color--accent-6);}
 :root :where(.wp-block-site-title){font-family: var(--wp--preset--font-family--ysabeau-office);font-size: var(--wp--preset--font-size--large);font-weight: 700;letter-spacing: 1.44px;text-transform: uppercase;}
 :root :where(.wp-block-site-title a:where(:not(.wp-element-button))){text-decoration: none;}
 :root :where(.wp-block-site-title a:where(:not(.wp-element-button)):hover){text-decoration: underline;}
@@ -315,7 +384,7 @@ a.view-more:hover {
 /*# sourceURL=global-styles-inline-css */
 </style>
 <style id="core-block-supports-inline-css">
-.wp-container-core-navigation-is-layout-6e943505{justify-content:flex-end;}.wp-container-core-group-is-layout-fbffc046{flex-wrap:nowrap;gap:var(--wp--preset--spacing--10);justify-content:flex-end;}.wp-container-core-group-is-layout-90b27051{flex-wrap:nowrap;gap:0px;justify-content:space-between;}.wp-container-core-group-is-layout-c6167f51 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-c6167f51 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-column-is-layout-617ce8d9 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-617ce8d9 > * + *{margin-block-start:var(--wp--preset--spacing--30);margin-block-end:0;}.wp-container-core-column-is-layout-8c381d87 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-column-is-layout-8c381d87 > * + *{margin-block-start:var(--wp--preset--spacing--30);margin-block-end:0;}.wp-container-core-columns-is-layout-ba04a333{flex-wrap:nowrap;gap:0 var(--wp--preset--spacing--50);}@media (width <= 480px){.wp-container-core-columns-is-layout-ba04a333{gap:var(--wp--preset--spacing--50) var(--wp--preset--spacing--20);}}.wp-container-core-group-is-layout-b90223c0 > .alignfull{margin-right:calc(0px * -1);margin-left:calc(0px * -1);}.wp-container-core-group-is-layout-b90223c0 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-b90223c0 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-navigation-is-layout-60baa18e{gap:var(--wp--preset--spacing--20);justify-content:flex-end;}.wp-container-core-columns-is-layout-9c8a5519{flex-wrap:nowrap;}.wp-container-core-group-is-layout-7f9c660f > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-7f9c660f > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > * + *{margin-block-start:0;margin-block-end:0;}
+.wp-container-core-navigation-is-layout-6e943505{justify-content:flex-end;}.wp-container-core-group-is-layout-fbffc046{flex-wrap:nowrap;gap:var(--wp--preset--spacing--10);justify-content:flex-end;}.wp-container-core-group-is-layout-90b27051{flex-wrap:nowrap;gap:0px;justify-content:space-between;}.wp-container-core-group-is-layout-c6167f51 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-c6167f51 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-3749991f > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:1000px;margin-left:auto !important;margin-right:auto !important;}.wp-container-core-group-is-layout-3749991f > .alignwide{max-width:1000px;}.wp-container-core-group-is-layout-3749991f .alignfull{max-width:none;}.wp-container-core-group-is-layout-a47d7cab > :where(:not(.alignleft):not(.alignright):not(.alignfull)){max-width:1000px;margin-left:auto !important;margin-right:auto !important;}.wp-container-core-group-is-layout-a47d7cab > .alignwide{max-width:1000px;}.wp-container-core-group-is-layout-a47d7cab .alignfull{max-width:none;}.wp-container-core-group-is-layout-b90223c0 > .alignfull{margin-right:calc(0px * -1);margin-left:calc(0px * -1);}.wp-container-core-group-is-layout-b90223c0 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-b90223c0 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-navigation-is-layout-60baa18e{gap:var(--wp--preset--spacing--20);justify-content:flex-end;}.wp-container-core-columns-is-layout-9c8a5519{flex-wrap:nowrap;}.wp-container-core-group-is-layout-7f9c660f > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-7f9c660f > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > * + *{margin-block-start:0;margin-block-end:0;}
 /*# sourceURL=core-block-supports-inline-css */
 </style>
 <style id="wp-block-template-skip-link-inline-css">
@@ -401,37 +470,117 @@ a{text-decoration-thickness:1px!important;text-underline-offset:.1em}:where(.wp-
 
 
 
-
-
-<dl class="skills-list">
-  <dt>CMS</dt>
-  <dd>Movable Type / WordPress</dd>
-
-  <dt>Web制作</dt>
-  <dd>HTML / CSS</dd>
-
-  <dt>Web運用・公開</dt>
-  <dd>GitHub Pages / 静的サイト化 / バックアップ管理</dd>
-
-  <dt>デザイン</dt>
-  <dd>Figma / Photoshop / Affinity Photo / Canva</dd>
-
-  <dt>情報設計</dt>
-  <dd>カテゴリ設計 / サイト構造設計 / CMS運用</dd>
-
-  <dt>業務改善</dt>
-  <dd>Excel / VBA / データ比較 / 業務標準化</dd>
-
-  <dt>解析</dt>
-  <dd>Google Analytics（GA4認定取得）</dd>
-
-  <dt>AI活用</dt>
-  <dd>ChatGPT（壁打ち・レビュー・文章推敲・実装／検証支援）</dd>
-</dl>
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">CMS ― コンテンツ管理</h2>
 
 
 
-<div style="height:100px" aria-hidden="true" class="wp-block-spacer"></div>
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">Movable Type / WordPress</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">WEB DEVELOPMENT ― 制作</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">HTML / CSS / JavaScript・PHP（AI支援による実装）</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">WEB OPERATIONS ― 運用・公開</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">GitHub Pages / 静的サイト化 / バックアップ管理</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">DESIGN ― デザイン</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">Figma / Photoshop / Affinity Photo / Canva</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">INFORMATION DESIGN― 情報設計</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">カテゴリ設計 / サイト構造設計 / CMS運用</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">WORKFLOW ― 業務改善</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">Excel / VBA / データ比較 / 業務標準化</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-3749991f wp-block-group-is-layout-constrained">
+<h2 class="wp-block-heading has-large-font-size">WEB ANALYTICS ― アクセス解析</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:var(--wp--preset--spacing--40)">Google Analytics（GA4認定取得）</p>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-container-core-group-is-layout-a47d7cab wp-block-group-is-layout-constrained" style="margin-bottom:0;padding-bottom:0">
+<h2 class="wp-block-heading has-large-font-size">AI UTILIZATION ― AI活用</h2>
+
+
+
+<hr class="wp-block-separator has-text-color has-alpha-channel-opacity has-background" style="margin-top:0;margin-bottom:0;background-color:#8a9a8a;color:#8a9a8a">
+
+
+
+<p class="wp-block-paragraph" style="margin-top:var(--wp--preset--spacing--30);margin-bottom:0;padding-bottom:0">ChatGPT（壁打ち・レビュー・文章推敲・実装／検証支援）</p>
+</div>
+</div>
 </div></div>
 </main>
 

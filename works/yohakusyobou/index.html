@@ -4,7 +4,24 @@
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
-<title>05 余白書房 – Oaktree Web</title>
+    <!-- Google Analytics 4 -->
+    <script>
+    // 公開サイトでのみ計測する
+    if (
+        window.location.hostname === 'oaktreeweb.github.io' &&
+        window.location.pathname.startsWith('/oaktree-web/')
+    ) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtm.js?id=G-MRKPDXKLSG';
+        document.head.appendChild(gaScript);
+    }
+    </script>
+    <title>05 余白書房 – Oaktree Web</title>
 
 
 
@@ -152,6 +169,57 @@ a.view-more:hover {
   }
 }
 
+/* TOPページ：バナー全体をリンク化 */
+.ow-top-banner {
+  position: relative;
+}
+
+.ow-top-banner .wp-block-group,
+.ow-top-banner h2,
+.ow-top-banner h2 a {
+  position: static;
+}
+
+.ow-top-banner h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* バナー内の見出しリンクの下線を非表示 */
+.ow-top-banner h2 a,
+.ow-top-banner h2 a:hover {
+  text-decoration: none;
+}
+
+/* TOPバナー：見出しのフェードイン */
+.ow-top-banner.is-visible h2 {
+  animation: ow-banner-rise 0.8s ease-out backwards;
+}
+
+@keyframes ow-banner-rise {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* アクセシビリティ対応 */
+@media (prefers-reduced-motion: reduce) {
+  .ow-top-banner.is-visible h2 {
+    animation: none;
+  }
+}
+
+/* TOPバナー：説明文の視認性向上 */
+.ow-top-banner p {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
 
 /* ==================================================
    03. WORKS
@@ -517,7 +585,7 @@ a{text-decoration-thickness:1px!important;text-underline-offset:.1em}:where(.wp-
 
 
 
-<p class="has-medium-font-size wp-block-paragraph" style="margin-bottom:var(--wp--preset--spacing--50);padding-left:0">今月の一冊（個別投稿）は、店主が毎月本を紹介できるよう、投稿機能を活用。<br>余白を生かし、文章を静かに読めるレイアウトにしました。</p>
+<p class="has-medium-font-size wp-block-paragraph" style="margin-bottom:0;padding-left:0">今月の一冊（個別投稿）は、店主が毎月本を紹介できるよう、投稿機能を活用。<br>余白を生かし、文章を静かに読めるレイアウトにしました。</p>
 </div>
 </div>
 </div>
@@ -525,7 +593,7 @@ a{text-decoration-thickness:1px!important;text-underline-offset:.1em}:where(.wp-
 
 
 <div class="wp-block-column is-layout-flow wp-block-column-is-layout-flow" style="flex-basis:25%">
-<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-bottom:0/">
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-bottom:0">
 <h2 class="wp-block-heading has-large-font-size" style="padding-right:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30);font-style:normal;font-weight:500"><em>SP View</em></h2>
 </div>
 

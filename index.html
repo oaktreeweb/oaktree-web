@@ -4,7 +4,24 @@
 	
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="max-image-preview:large">
-<title>Oaktree Web – Web Design &amp; Information Architecture</title>
+    <!-- Google Analytics 4 -->
+    <script>
+    // 公開サイトでのみ計測する
+    if (
+        window.location.hostname === 'oaktreeweb.github.io' &&
+        window.location.pathname.startsWith('/oaktree-web/')
+    ) {
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+
+        const gaScript = document.createElement('script');
+        gaScript.async = true;
+        gaScript.src = 'https://www.googletagmanager.com/gtm.js?id=G-MRKPDXKLSG';
+        document.head.appendChild(gaScript);
+    }
+    </script>
+    <title>Oaktree Web – Web Design &amp; Information Architecture</title>
 
 
 
@@ -148,6 +165,57 @@ a.view-more:hover {
   }
 }
 
+/* TOPページ：バナー全体をリンク化 */
+.ow-top-banner {
+  position: relative;
+}
+
+.ow-top-banner .wp-block-group,
+.ow-top-banner h2,
+.ow-top-banner h2 a {
+  position: static;
+}
+
+.ow-top-banner h2 a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* バナー内の見出しリンクの下線を非表示 */
+.ow-top-banner h2 a,
+.ow-top-banner h2 a:hover {
+  text-decoration: none;
+}
+
+/* TOPバナー：見出しのフェードイン */
+.ow-top-banner.is-visible h2 {
+  animation: ow-banner-rise 0.8s ease-out backwards;
+}
+
+@keyframes ow-banner-rise {
+  from {
+    opacity: 0;
+    translate: 0 15px;
+  }
+  to {
+    opacity: 1;
+    translate: none;
+  }
+}
+
+/* アクセシビリティ対応 */
+@media (prefers-reduced-motion: reduce) {
+  .ow-top-banner.is-visible h2 {
+    animation: none;
+  }
+}
+
+/* TOPバナー：説明文の視認性向上 */
+.ow-top-banner p {
+  text-shadow: 0 0 4px rgba(255, 255, 255, 0.9);
+}
 
 /* ==================================================
    03. WORKS
@@ -315,7 +383,7 @@ a.view-more:hover {
 /*# sourceURL=global-styles-inline-css */
 </style>
 <style id="core-block-supports-inline-css">
-.wp-container-core-navigation-is-layout-6e943505{justify-content:flex-end;}.wp-container-core-group-is-layout-fbffc046{flex-wrap:nowrap;gap:var(--wp--preset--spacing--10);justify-content:flex-end;}.wp-container-core-group-is-layout-90b27051{flex-wrap:nowrap;gap:0px;justify-content:space-between;}.wp-container-core-group-is-layout-c6167f51 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-c6167f51 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-elements-1 a:where(:not(.wp-element-button)){color:#222222;}.wp-container-core-group-is-layout-aeadf510 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-aeadf510 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-28878fba > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-28878fba > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-b90223c0 > .alignfull{margin-right:calc(0px * -1);margin-left:calc(0px * -1);}.wp-container-core-group-is-layout-b90223c0 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-b90223c0 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-navigation-is-layout-60baa18e{gap:var(--wp--preset--spacing--20);justify-content:flex-end;}.wp-container-core-columns-is-layout-9c8a5519{flex-wrap:nowrap;}.wp-container-core-group-is-layout-7f9c660f > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-7f9c660f > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > * + *{margin-block-start:0;margin-block-end:0;}
+.wp-container-core-navigation-is-layout-6e943505{justify-content:flex-end;}.wp-container-core-group-is-layout-fbffc046{flex-wrap:nowrap;gap:var(--wp--preset--spacing--10);justify-content:flex-end;}.wp-container-core-group-is-layout-90b27051{flex-wrap:nowrap;gap:0px;justify-content:space-between;}.wp-container-core-group-is-layout-c6167f51 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-c6167f51 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-elements-1 a:where(:not(.wp-element-button)){color:#222222;}.wp-container-core-group-is-layout-aeadf510 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-aeadf510 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-28878fba > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-28878fba > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-831b2db5{flex-direction:column;align-items:flex-start;}.wp-container-core-group-is-layout-2e65fb60{flex-wrap:nowrap;}.wp-container-core-group-is-layout-b90223c0 > .alignfull{margin-right:calc(0px * -1);margin-left:calc(0px * -1);}.wp-container-core-group-is-layout-b90223c0 > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-b90223c0 > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-navigation-is-layout-60baa18e{gap:var(--wp--preset--spacing--20);justify-content:flex-end;}.wp-container-core-columns-is-layout-9c8a5519{flex-wrap:nowrap;}.wp-container-core-group-is-layout-7f9c660f > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-7f9c660f > * + *{margin-block-start:0px;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > *{margin-block-start:0;margin-block-end:0;}.wp-container-core-group-is-layout-bf2a6d6c > * + *{margin-block-start:0;margin-block-end:0;}
 /*# sourceURL=core-block-supports-inline-css */
 </style>
 <style id="wp-block-template-skip-link-inline-css">
@@ -402,6 +470,78 @@ a{text-decoration-thickness:1px!important;text-underline-offset:.1em}:where(.wp-
 
 
 <p class="has-text-align-left hero-subtitle has-text-color has-link-color has-platypi-font-family wp-elements-1 wp-block-paragraph" style="color:#222222;margin-right:0px;margin-left:0px;padding-top:0px;padding-right:57px;padding-bottom:0px;padding-left:57px;font-size:clamp(17.905px, 1.119rem + ((1vw - 3.2px) * 0.901), 28px);">Web Design<br>Information Architecture</p>
+</div>
+</div>
+
+
+
+<div class="wp-block-group has-global-padding is-layout-constrained wp-block-group-is-layout-constrained" style="margin-top:var(--wp--preset--spacing--80)">
+<div class="wp-block-group ow-top-banner has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-2e65fb60 wp-block-group-is-layout-flex has-background" style="min-height:200px;padding-right:60px;padding-left:60px;background-image:url('https://oaktreeweb.github.io/oaktree-web/wp-content/uploads/2026/12/sky_sea01‗top.png');background-size:cover;">
+<div class="wp-block-group is-vertical is-layout-flex wp-container-core-group-is-layout-831b2db5 wp-block-group-is-layout-flex">
+<h2 class="wp-block-heading"><a href="https://oaktreeweb.github.io/oaktree-web/works/">WORKS</a></h2>
+
+
+
+<p class="has-small-font-size wp-block-paragraph" style="font-style:normal;font-weight:400">企画から制作まで、これまでに手がけた作品をご紹介します。</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-group ow-top-banner has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-2e65fb60 wp-block-group-is-layout-flex has-background" style="min-height:200px;padding-right:60px;padding-left:60px;box-shadow:2px 3px 6px rgba(0,0,0,0.08);background-image:url('https://oaktreeweb.github.io/oaktree-web/wp-content/uploads/2026/12/gayousi2-scaled‗top.png');background-size:cover;">
+<div class="wp-block-group is-vertical is-layout-flex wp-container-core-group-is-layout-831b2db5 wp-block-group-is-layout-flex">
+<h2 class="wp-block-heading"><a href="https://oaktreeweb.github.io/oaktree-web/design-works/">DESIGN WORKS</a></h2>
+
+
+
+<p class="has-small-font-size wp-block-paragraph" style="font-style:normal;font-weight:400">思い描いたアイデアを、デザインで形にしています。</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-group ow-top-banner has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-2e65fb60 wp-block-group-is-layout-flex has-background" style="min-height:200px;padding-right:60px;padding-left:60px;background-image:url('https://oaktreeweb.github.io/oaktree-web/wp-content/uploads/2026/12/hebiichigo‗top.png');background-size:cover;">
+<div class="wp-block-group is-vertical is-layout-flex wp-container-core-group-is-layout-831b2db5 wp-block-group-is-layout-flex">
+<h2 class="wp-block-heading"><a href="https://oaktreeweb.github.io/oaktree-web/profile/">PROFILE</a></h2>
+
+
+
+<p class="has-small-font-size wp-block-paragraph" style="font-style:normal;font-weight:400">わかりやすさを大切にする、私自身について。</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-group ow-top-banner has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-2e65fb60 wp-block-group-is-layout-flex has-background" style="min-height:200px;padding-right:60px;padding-left:60px;background-image:url('https://oaktreeweb.github.io/oaktree-web/wp-content/uploads/2026/12/orange‗top.png');background-size:cover;">
+<div class="wp-block-group is-vertical is-layout-flex wp-container-core-group-is-layout-831b2db5 wp-block-group-is-layout-flex">
+<h2 class="wp-block-heading"><a href="https://oaktreeweb.github.io/oaktree-web/skills/">SKILLS</a></h2>
+
+
+
+<p class="has-small-font-size wp-block-paragraph" style="font-style:normal;font-weight:400">情報をよりわかりやすく届けるために、私ができること。</p>
+</div>
+</div>
+</div>
+
+
+
+<div class="wp-block-group ow-top-banner has-global-padding is-layout-constrained wp-block-group-is-layout-constrained">
+<div class="wp-block-group is-nowrap is-layout-flex wp-container-core-group-is-layout-2e65fb60 wp-block-group-is-layout-flex has-background" style="min-height:200px;padding-right:60px;padding-left:60px;background-image:url('https://oaktreeweb.github.io/oaktree-web/wp-content/uploads/2026/12/jasmine‗top.png');background-size:cover;">
+<div class="wp-block-group is-vertical is-layout-flex wp-container-core-group-is-layout-831b2db5 wp-block-group-is-layout-flex">
+<h2 class="wp-block-heading"><a href="https://oaktreeweb.github.io/oaktree-web/skills/"></a><a href="https://oaktreeweb.github.io/oaktree-web/contact/">CONTACT</a></h2>
+
+
+
+<p class="has-small-font-size wp-block-paragraph" style="font-style:normal;font-weight:400">まずは、お話を聞かせてください。</p>
+</div>
+</div>
 </div>
 </div>
 </div></div>
